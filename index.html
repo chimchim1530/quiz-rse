@@ -1,0 +1,3737 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="Quiz interactif pour découvrir les ordres de grandeur de son empreinte carbone avec Nos Gestes Climat."
+  >
+
+  <meta name="theme-color" content="#ecfdf5" id="themeColor">
+
+  <title>Mission Climat | Quiz Nos Gestes Climat</title>
+
+  <!-- =======================================================
+       THEME INITIALIZATION
+  ======================================================== -->
+
+  <script>
+    (() => {
+      const storedTheme = localStorage.getItem("climate-theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+      if (storedTheme === "dark" || (!storedTheme && prefersDark)) {
+        document.documentElement.classList.add("dark");
+      }
+    })();
+  </script>
+
+
+  <!-- =======================================================
+       TAILWIND
+  ======================================================== -->
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+
+      theme: {
+        extend: {
+
+          fontFamily: {
+            sans: ["DM Sans", "sans-serif"],
+            fun: ["Fredoka", "sans-serif"]
+          },
+
+          colors: {
+            forest: {
+              950: "#031712"
+            }
+          },
+
+          boxShadow: {
+            glow: "0 20px 70px rgba(16,185,129,0.18)",
+            "glow-dark": "0 24px 80px rgba(0,0,0,0.42)"
+          }
+
+        }
+      }
+    };
+  </script>
+
+
+  <!-- =======================================================
+       FONTS
+  ======================================================== -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+
+  <!-- =======================================================
+       CSS
+  ======================================================== -->
+
+  <style>
+
+    :root {
+
+      color-scheme: light;
+
+      --page-background:
+        radial-gradient(
+          circle at 5% 5%,
+          rgba(110, 231, 183, 0.42),
+          transparent 27rem
+        ),
+        radial-gradient(
+          circle at 95% 92%,
+          rgba(125, 211, 252, 0.38),
+          transparent 30rem
+        ),
+        radial-gradient(
+          circle at 75% 30%,
+          rgba(190, 242, 100, 0.22),
+          transparent 22rem
+        ),
+        linear-gradient(
+          135deg,
+          #f0fdf4 0%,
+          #ecfeff 52%,
+          #f0f9ff 100%
+        );
+
+      --grid-color: rgba(15, 118, 110, 0.055);
+
+      --glass-background: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.92);
+      --glass-highlight: rgba(255, 255, 255, 0.78);
+      --glass-shadow: 0 28px 90px rgba(6, 78, 59, 0.12);
+
+      --control-background: rgba(255, 255, 255, 0.82);
+      --control-border: rgba(255, 255, 255, 0.92);
+
+      --answer-background: rgba(255, 255, 255, 0.78);
+      --answer-border: rgba(203, 213, 225, 0.62);
+      --answer-hover: rgba(236, 253, 245, 0.96);
+    }
+
+
+    /* =======================================================
+       DARK THEME
+    ======================================================== */
+
+    html.dark {
+
+      color-scheme: dark;
+
+      --page-background:
+        radial-gradient(
+          circle at 7% 3%,
+          rgba(16, 185, 129, 0.18),
+          transparent 30rem
+        ),
+        radial-gradient(
+          circle at 96% 94%,
+          rgba(14, 165, 233, 0.14),
+          transparent 34rem
+        ),
+        radial-gradient(
+          circle at 72% 30%,
+          rgba(101, 163, 13, 0.09),
+          transparent 24rem
+        ),
+        linear-gradient(
+          145deg,
+          #020b09 0%,
+          #061511 42%,
+          #071521 100%
+        );
+
+      --grid-color: rgba(167, 243, 208, 0.035);
+
+      --glass-background: rgba(7, 23, 19, 0.84);
+      --glass-border: rgba(110, 231, 183, 0.16);
+      --glass-highlight: rgba(255, 255, 255, 0.07);
+      --glass-shadow: 0 30px 100px rgba(0, 0, 0, 0.50);
+
+      --control-background: rgba(15, 35, 31, 0.92);
+      --control-border: rgba(110, 231, 183, 0.22);
+
+      --answer-background: rgba(15, 35, 31, 0.92);
+      --answer-border: rgba(110, 231, 183, 0.18);
+      --answer-hover: rgba(6, 78, 59, 0.55);
+    }
+
+
+    * {
+      box-sizing: border-box;
+    }
+
+
+    html {
+      background: #ecfdf5;
+    }
+
+
+    html.dark {
+      background: #020b09;
+    }
+
+
+    body {
+
+      min-height: 100vh;
+      margin: 0;
+
+      font-family: "DM Sans", sans-serif;
+
+      background: var(--page-background);
+      background-attachment: fixed;
+
+      transition:
+        background 400ms ease,
+        color 300ms ease;
+    }
+
+    body::before {
+
+      position: fixed;
+      z-index: -2;
+
+      inset: 0;
+
+      content: "";
+
+      pointer-events: none;
+
+      background-image:
+        linear-gradient(
+          var(--grid-color) 1px,
+          transparent 1px
+        ),
+        linear-gradient(
+          90deg,
+          var(--grid-color) 1px,
+          transparent 1px
+        );
+
+      background-size: 42px 42px;
+
+      mask-image:
+        linear-gradient(
+          to bottom,
+          black,
+          transparent 82%
+        );
+
+      -webkit-mask-image:
+        linear-gradient(
+          to bottom,
+          black,
+          transparent 82%
+        );
+    }
+
+
+    body::after {
+
+      position: fixed;
+      z-index: -1;
+
+      inset: 0;
+
+      content: "";
+
+      pointer-events: none;
+
+      background:
+        linear-gradient(
+          to bottom,
+          transparent 0%,
+          rgba(255, 255, 255, 0.07) 50%,
+          transparent 100%
+        );
+    }
+
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+
+    button {
+      touch-action: manipulation;
+    }
+
+
+    .font-fun {
+      font-family: "Fredoka", sans-serif;
+    }
+
+
+    /* =======================================================
+       GLASS
+    ======================================================== */
+
+    .glass {
+
+      position: relative;
+
+      background: var(--glass-background);
+
+      border: 1px solid var(--glass-border);
+
+      box-shadow: var(--glass-shadow);
+
+      backdrop-filter:
+        blur(26px)
+        saturate(135%);
+
+      -webkit-backdrop-filter:
+        blur(26px)
+        saturate(135%);
+
+      transition:
+        background-color 300ms ease,
+        border-color 300ms ease,
+        box-shadow 300ms ease;
+    }
+
+
+    .glass::before {
+
+      position: absolute;
+      z-index: 0;
+
+      top: 0;
+      right: 12%;
+      left: 12%;
+
+      height: 1px;
+
+      content: "";
+
+      pointer-events: none;
+
+      background:
+        linear-gradient(
+          to right,
+          transparent,
+          var(--glass-highlight),
+          transparent
+        );
+    }
+
+
+    .glass > * {
+
+      position: relative;
+      z-index: 1;
+
+    }
+
+
+    /* =======================================================
+       CONTROLS
+    ======================================================== */
+
+    .control-button {
+
+      color: #334155;
+
+      background: var(--control-background);
+
+      border: 1px solid var(--control-border);
+
+      box-shadow:
+        0 12px 35px rgba(6, 78, 59, 0.12);
+
+      backdrop-filter: blur(18px);
+
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+
+    .dark .control-button {
+
+      color: #f8fafc;
+
+      box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.34);
+
+    }
+
+
+    /* =======================================================
+       BLOBS
+    ======================================================== */
+
+    .blob {
+
+      position: fixed;
+      z-index: -1;
+
+      border-radius: 9999px;
+
+      opacity: 0.42;
+
+      pointer-events: none;
+
+      will-change: transform;
+
+      animation:
+        float 10s ease-in-out infinite;
+    }
+
+
+    .dark .blob {
+
+      opacity: 0.1;
+
+      filter: blur(14px);
+
+    }
+
+
+    .blob:nth-of-type(2) {
+
+      animation-delay: -3s;
+
+    }
+
+
+    .blob:nth-of-type(3) {
+
+      animation-delay: -6s;
+
+    }
+
+
+    .screen-enter {
+
+      animation:
+        screenEnter
+        0.45s
+        cubic-bezier(0.22, 1, 0.36, 1)
+        both;
+
+    }
+
+
+    /* =======================================================
+       ANSWERS
+    ======================================================== */
+
+    .answer-button {
+
+      min-height: 92px;
+
+      background: var(--answer-background);
+
+      border-color: var(--answer-border);
+
+      box-shadow:
+        0 5px 18px rgba(15, 23, 42, 0.035);
+
+      transition:
+        transform 180ms ease,
+        border-color 180ms ease,
+        background-color 180ms ease,
+        box-shadow 180ms ease,
+        opacity 180ms ease,
+        color 180ms ease;
+    }
+
+
+    .answer-button:hover:not(:disabled) {
+
+      background: var(--answer-hover);
+
+      border-color:
+        rgb(52 211 153);
+
+      box-shadow:
+        0 15px 35px rgba(16, 185, 129, 0.14);
+
+      transform:
+        translateY(-3px);
+
+    }
+
+
+    .dark .answer-button {
+
+      color: #f8fafc;
+
+    }
+
+
+    .dark .answer-button:hover:not(:disabled) {
+
+      color: #ffffff;
+
+      border-color:
+        rgba(52, 211, 153, 0.7);
+
+      box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.30),
+        0 0 0 1px rgba(52, 211, 153, 0.10);
+
+    }
+
+
+    .answer-button:disabled {
+
+      cursor: default;
+
+    }
+
+
+    .answer-button:focus-visible,
+    button:focus-visible,
+    a:focus-visible {
+
+      outline:
+        3px solid rgba(52, 211, 153, 0.7);
+
+      outline-offset: 3px;
+
+    }
+
+
+    /* =======================================================
+       CORRECT / WRONG ANSWERS
+    ======================================================== */
+
+    .correct-answer {
+
+      color: #065f46 !important;
+
+      border-color:
+        #34d399 !important;
+
+      background:
+        #ecfdf5 !important;
+
+      box-shadow:
+        0 12px 32px rgba(16, 185, 129, 0.16) !important;
+
+    }
+
+
+    .dark .correct-answer {
+
+      color:
+        #d1fae5 !important;
+
+      border-color:
+        #34d399 !important;
+
+      background:
+        rgba(6, 78, 59, 0.72) !important;
+
+      box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.28),
+        0 0 25px rgba(52, 211, 153, 0.08) !important;
+
+    }
+
+
+    .wrong-answer {
+
+      color:
+        #9f1239 !important;
+
+      border-color:
+        #fb7185 !important;
+
+      background:
+        #fff1f2 !important;
+
+      box-shadow:
+        0 12px 32px rgba(244, 63, 94, 0.12) !important;
+
+    }
+
+
+    .dark .wrong-answer {
+
+      color:
+        #ffe4e6 !important;
+
+      border-color:
+        #fb7185 !important;
+
+      background:
+        rgba(136, 19, 55, 0.55) !important;
+
+    }
+
+
+    .dimmed-answer {
+
+      opacity: 0.42;
+
+    }
+
+
+    .correct-answer .answer-number {
+
+      color:
+        #065f46 !important;
+
+      background:
+        rgba(167, 243, 208, 0.75) !important;
+
+    }
+
+
+    .dark .correct-answer .answer-number {
+
+      color:
+        #d1fae5 !important;
+
+      background:
+        rgba(4, 120, 87, 0.7) !important;
+
+    }
+
+
+    .wrong-answer .answer-number {
+
+      color:
+        #9f1239 !important;
+
+      background:
+        rgba(254, 205, 211, 0.75) !important;
+
+    }
+
+    .dark .wrong-answer .answer-number {
+
+      color:
+        #ffe4e6 !important;
+
+      background:
+        rgba(159, 18, 57, 0.62) !important;
+
+    }
+
+
+    /* =======================================================
+       DARK MODE CONTRAST FIX
+    ======================================================== */
+
+    html.dark body {
+
+      color: #f8fafc;
+
+    }
+
+
+    /*
+      Important:
+      all important headings get a dedicated light color
+      instead of inheriting the dark slate color.
+    */
+
+    html.dark #mainTitle,
+    html.dark #startTitle,
+    html.dark #questionText,
+    html.dark #resultTitle,
+    html.dark #ngcTitle {
+
+      color: #ffffff;
+
+    }
+
+
+    html.dark #questionText {
+
+      text-shadow:
+        0 2px 20px rgba(0, 0, 0, 0.25);
+
+    }
+
+
+    html.dark #mainTitle {
+
+      text-shadow:
+        0 2px 28px rgba(0, 0, 0, 0.25);
+
+    }
+
+
+    /*
+      Explicit stat card styling
+    */
+
+    .stat-card {
+
+      background:
+        rgba(255, 255, 255, 0.58);
+
+      border:
+        1px solid rgba(203, 213, 225, 0.65);
+
+    }
+
+
+    html.dark .stat-card {
+
+      background:
+        rgba(15, 23, 42, 0.78);
+
+      border-color:
+        rgba(110, 231, 183, 0.17);
+
+    }
+
+
+    html.dark .stat-label {
+
+      color: #cbd5e1;
+
+    }
+
+
+    html.dark #progressPercentage {
+
+      color: #cbd5e1;
+
+    }
+
+
+    html.dark #questionHint {
+
+      color: #e0f2fe;
+
+      background:
+        rgba(7, 42, 58, 0.70);
+
+      border-color:
+        rgba(125, 211, 252, 0.20);
+
+    }
+
+
+    html.dark .answer-number {
+
+      color: #e2e8f0;
+
+      background:
+        rgba(30, 41, 59, 0.92);
+
+    }
+
+
+    /* =======================================================
+       ANIMATIONS
+    ======================================================== */
+
+    .confetti {
+
+      position: fixed;
+      z-index: 100;
+
+      top: -30px;
+
+      pointer-events: none;
+
+      animation:
+        confettiFall 1.8s linear forwards;
+
+    }
+
+
+    .shake {
+
+      animation:
+        shake 0.4s ease;
+
+    }
+
+
+    .pop {
+
+      animation:
+        pop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+
+    }
+
+
+    .pulse-score {
+
+      animation:
+        scorePulse 0.42s ease;
+
+    }
+
+
+    .toast-enter {
+
+      animation:
+        toastEnter
+        0.3s
+        cubic-bezier(0.22, 1, 0.36, 1)
+        both;
+
+    }
+
+
+    @keyframes float {
+
+      0%,
+      100% {
+
+        transform:
+          translate3d(0, 0, 0)
+          scale(1);
+
+      }
+
+      50% {
+
+        transform:
+          translate3d(16px, -22px, 0)
+          scale(1.06);
+
+      }
+
+    }
+
+
+    @keyframes screenEnter {
+
+      from {
+
+        opacity: 0;
+
+        transform:
+          translateY(14px)
+          scale(0.985);
+
+      }
+
+      to {
+
+        opacity: 1;
+
+        transform:
+          translateY(0)
+          scale(1);
+
+      }
+
+    }
+
+
+    @keyframes shake {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      25% {
+        transform: translateX(-7px);
+      }
+
+      50% {
+        transform: translateX(7px);
+      }
+
+      75% {
+        transform: translateX(-4px);
+      }
+
+    }
+
+
+    @keyframes pop {
+
+      0% {
+        transform: scale(0.94);
+      }
+
+      65% {
+        transform: scale(1.035);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+
+    }
+
+
+    @keyframes scorePulse {
+
+      50% {
+        transform: scale(1.18);
+      }
+
+    }
+
+
+    @keyframes confettiFall {
+
+      to {
+
+        opacity: 0;
+
+        transform:
+          translateY(105vh)
+          rotate(720deg);
+
+      }
+
+    }
+
+
+    @keyframes toastEnter {
+
+      from {
+
+        opacity: 0;
+
+        transform:
+          translate(-50%, 15px)
+          scale(0.96);
+
+      }
+
+      to {
+
+        opacity: 1;
+
+        transform:
+          translate(-50%, 0)
+          scale(1);
+
+      }
+
+    }
+
+    /* =======================================================
+       MOBILE
+    ======================================================== */
+
+    @media (max-width: 640px) {
+
+      body::before {
+        background-size:
+          32px 32px;
+      }
+
+
+      .glass {
+        backdrop-filter:
+          blur(20px);
+
+        -webkit-backdrop-filter:
+          blur(20px);
+      }
+
+
+      .answer-button {
+        min-height: 78px;
+      }
+
+    }
+
+
+    /* =======================================================
+       REDUCED MOTION
+    ======================================================== */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+
+        scroll-behavior:
+          auto !important;
+
+        animation-duration:
+          0.01ms !important;
+
+        animation-iteration-count:
+          1 !important;
+
+        transition-duration:
+          0.01ms !important;
+
+      }
+
+    }
+
+  </style>
+
+</head>
+
+
+<body
+  class="min-h-screen overflow-x-hidden text-slate-800 transition-colors duration-300 dark:text-slate-100"
+>
+
+
+  <!-- =======================================================
+       BACKGROUND BLOBS
+  ======================================================== -->
+
+  <div
+    aria-hidden="true"
+    class="blob -left-24 -top-28 h-80 w-80 bg-emerald-300 dark:bg-emerald-500"
+  ></div>
+
+
+  <div
+    aria-hidden="true"
+    class="blob -bottom-40 -right-24 h-[28rem] w-[28rem] bg-sky-300 dark:bg-sky-500"
+  ></div>
+
+
+  <div
+    aria-hidden="true"
+    class="blob right-[12%] top-[30%] h-56 w-56 bg-lime-200 dark:bg-lime-500"
+  ></div>
+
+
+  <!-- =======================================================
+       CONTROL BUTTONS
+  ======================================================== -->
+
+  <nav
+    class="fixed right-3 top-3 z-50 flex gap-2 sm:right-5 sm:top-5"
+    aria-label="Paramètres du quiz"
+  >
+
+    <button
+      id="soundButton"
+      type="button"
+      onclick="toggleSound()"
+      class="control-button flex h-11 w-11 items-center justify-center rounded-2xl text-xl transition duration-200 hover:-translate-y-0.5 hover:scale-105"
+      aria-label="Désactiver les sons"
+      aria-pressed="false"
+      title="Activer ou désactiver les sons"
+    >
+      🔊
+    </button>
+
+
+    <button
+      id="themeButton"
+      type="button"
+      onclick="toggleTheme()"
+      class="control-button flex h-11 w-11 items-center justify-center rounded-2xl text-xl transition duration-200 hover:-translate-y-0.5 hover:scale-105"
+      aria-label="Activer le mode sombre"
+      aria-pressed="false"
+      title="Changer de thème"
+    >
+      🌙
+    </button>
+
+  </nav>
+
+
+  <!-- =======================================================
+       TOAST
+  ======================================================== -->
+
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-5 left-1/2 z-[110] hidden max-w-[calc(100%-2rem)] -translate-x-1/2 whitespace-nowrap rounded-2xl border border-white/10 bg-slate-950/95 px-5 py-3 text-sm font-bold text-white shadow-2xl backdrop-blur-xl dark:border-slate-200/30 dark:bg-white/95 dark:text-slate-900"
+  ></div>
+
+
+  <!-- =======================================================
+       APP
+  ======================================================== -->
+
+  <main
+    class="relative flex min-h-screen items-center justify-center px-4 py-20 sm:px-6"
+  >
+
+    <div class="w-full max-w-4xl">
+
+
+      <!-- ===================================================
+           HEADER
+      ==================================================== -->
+
+      <header class="mb-7 text-center">
+
+        <div
+          class="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-white/65 px-4 py-2 text-sm font-bold text-emerald-700 shadow-sm backdrop-blur-xl dark:border-emerald-300/15 dark:bg-emerald-950/45 dark:text-emerald-300"
+        >
+
+          <span
+            class="relative flex h-2 w-2"
+            aria-hidden="true"
+          >
+
+            <span
+              class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"
+            ></span>
+
+            <span
+              class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"
+            ></span>
+
+          </span>
+
+          Le quiz des ordres de grandeur
+
+        </div>
+
+
+        <h1
+          id="mainTitle"
+          class="font-fun text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl md:text-6xl dark:text-white"
+        >
+
+          Mission
+
+          <span
+            class="bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-500 bg-clip-text text-transparent dark:from-emerald-300 dark:via-teal-300 dark:to-sky-300"
+          >
+            climat
+          </span>
+
+          <span aria-hidden="true">
+            🌍
+          </span>
+
+        </h1>
+
+
+        <p
+          class="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300"
+        >
+
+          Des chiffres surprenants, des choix pas si évidents et huit
+          mini-défis pour mieux comprendre ton empreinte.
+
+        </p>
+
+      </header>
+
+
+      <!-- ===================================================
+           START SCREEN
+      ==================================================== -->
+
+      <section
+        id="startScreen"
+        class="glass screen-enter overflow-hidden rounded-[2rem] p-6 sm:p-8 md:p-10"
+      >
+
+        <div
+          class="grid items-center gap-9 md:grid-cols-[1.08fr_0.92fr]"
+        >
+
+          <div>
+
+            <div
+              class="mb-6 flex h-24 w-24 items-center justify-center rounded-[2rem] border border-emerald-200/50 bg-gradient-to-br from-emerald-100 to-lime-100 text-5xl shadow-inner dark:border-emerald-300/10 dark:from-emerald-900/70 dark:to-lime-950/60"
+              aria-hidden="true"
+            >
+              🧭
+            </div>
+
+
+            <p
+              class="mb-2 text-sm font-bold uppercase tracking-[0.18em] text-emerald-600 dark:text-emerald-400"
+            >
+              Ta mission
+            </p>
+
+
+            <h2
+              id="startTitle"
+              class="font-fun text-3xl font-bold leading-tight text-slate-950 md:text-4xl dark:text-white"
+            >
+              Trouve les bons ordres de grandeur
+            </h2>
+
+
+            <p
+              class="mt-4 leading-relaxed text-slate-600 dark:text-slate-300"
+            >
+
+              Ici, aucune réponse évidente. Tu devras estimer, comparer et
+              parfois te laisser surprendre.
+
+            </p>
+
+
+            <button
+              type="button"
+              onclick="startQuiz()"
+              class="mt-7 inline-flex w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 px-7 py-4 font-bold text-white shadow-lg shadow-emerald-600/25 transition duration-200 hover:-translate-y-1 hover:from-emerald-700 hover:to-teal-700 hover:shadow-xl hover:shadow-emerald-600/25 md:w-auto dark:from-emerald-500 dark:to-teal-500 dark:text-slate-950 dark:hover:from-emerald-400 dark:hover:to-teal-400"
+            >
+              Lancer la mission
+
+              <span aria-hidden="true">
+                🚀
+              </span>
+
+            </button>
+
+
+            <p
+              class="mt-3 text-xs text-slate-500 dark:text-slate-400"
+            >
+              Astuce : utilise les touches 1 à 4 pour répondre.
+            </p>
+
+          </div>
+
+
+          <!-- FEATURE CARDS -->
+
+          <div class="grid grid-cols-2 gap-3">
+
+
+            <article
+              class="rounded-3xl border border-emerald-200/55 bg-emerald-50/80 p-4 sm:p-5 dark:border-emerald-300/10 dark:bg-emerald-950/45"
+            >
+
+              <span
+                class="text-3xl"
+                aria-hidden="true"
+              >
+                🧠
+              </span>
+
+              <p
+                class="mt-3 font-fun text-2xl font-bold text-slate-950 dark:text-white"
+              >
+                8
+              </p>
+
+              <p
+                class="mt-1 text-sm text-slate-600 dark:text-slate-300"
+              >
+                questions surprenantes
+              </p>
+
+            </article>
+
+
+            <article
+              class="rounded-3xl border border-sky-200/55 bg-sky-50/80 p-4 sm:p-5 dark:border-sky-300/10 dark:bg-sky-950/40"
+            >
+
+              <span
+                class="text-3xl"
+                aria-hidden="true"
+              >
+                ❤️
+              </span>
+
+              <p
+                class="mt-3 font-fun text-2xl font-bold text-slate-950 dark:text-white"
+              >
+                3
+              </p>
+
+              <p
+                class="mt-1 text-sm text-slate-600 dark:text-slate-300"
+              >
+                vies pour réussir
+              </p>
+
+            </article>
+
+
+            <article
+              class="rounded-3xl border border-violet-200/55 bg-violet-50/80 p-4 sm:p-5 dark:border-violet-300/10 dark:bg-violet-950/35"
+            >
+
+              <span
+                class="text-3xl"
+                aria-hidden="true"
+              >
+                🔥
+              </span>
+
+              <p
+                class="mt-3 font-fun text-2xl font-bold text-slate-950 dark:text-white"
+              >
+                Combo
+              </p>
+
+              <p
+                class="mt-1 text-sm text-slate-600 dark:text-slate-300"
+              >
+                bonus de série
+              </p>
+
+            </article>
+
+
+            <article
+              class="rounded-3xl border border-amber-200/55 bg-amber-50/80 p-4 sm:p-5 dark:border-amber-300/10 dark:bg-amber-950/35"
+            >
+
+              <span
+                class="text-3xl"
+                aria-hidden="true"
+              >
+                💡
+              </span>
+
+              <p
+                class="mt-3 font-fun text-2xl font-bold text-slate-950 dark:text-white"
+              >
+                Fun facts
+              </p>
+
+              <p
+                class="mt-1 text-sm text-slate-600 dark:text-slate-300"
+              >
+                après chaque réponse
+              </p>
+
+            </article>
+
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ===================================================
+           QUIZ SCREEN
+      ==================================================== -->
+
+      <section
+        id="quizScreen"
+        class="glass hidden overflow-hidden rounded-[2rem] p-5 sm:p-7 md:p-9"
+      >
+
+
+        <!-- STATS -->
+
+        <div
+          class="mb-6 grid grid-cols-3 gap-2 sm:gap-3"
+        >
+
+
+          <div
+            class="stat-card rounded-2xl px-2 py-3 text-center"
+          >
+
+            <p
+              class="stat-label text-[10px] font-bold uppercase tracking-wider text-slate-500 sm:text-xs"
+            >
+              Score
+            </p>
+
+            <p
+              id="score"
+              class="font-fun text-xl font-bold text-emerald-600 dark:text-emerald-400"
+            >
+              0
+            </p>
+
+          </div>
+
+
+          <div
+            class="stat-card rounded-2xl px-2 py-3 text-center"
+          >
+
+            <p
+              class="stat-label text-[10px] font-bold uppercase tracking-wider text-slate-500 sm:text-xs"
+            >
+              Vies
+            </p>
+
+            <p
+              id="lives"
+              class="mt-0.5 text-base sm:text-lg"
+              aria-label="Trois vies"
+            >
+              ❤️❤️❤️
+            </p>
+
+          </div>
+
+
+          <div
+            class="stat-card rounded-2xl px-2 py-3 text-center"
+          >
+
+            <p
+              class="stat-label text-[10px] font-bold uppercase tracking-wider text-slate-500 sm:text-xs"
+            >
+              Série
+            </p>
+
+            <p
+              id="streak"
+              class="font-fun text-xl font-bold text-orange-500 dark:text-orange-400"
+            >
+              0 🔥
+            </p>
+
+          </div>
+
+
+        </div>
+
+
+        <!-- PROGRESS -->
+
+        <div
+          class="mb-2 flex items-center justify-between text-sm"
+        >
+
+          <span
+            id="questionCounter"
+            class="font-bold text-emerald-600 dark:text-emerald-400"
+          >
+            Défi 1 sur 8
+          </span>
+
+
+          <span
+            id="progressPercentage"
+            class="font-medium text-slate-500 dark:text-slate-300"
+          >
+            0 %
+          </span>
+
+        </div>
+
+
+        <div
+          id="progressTrack"
+          class="mb-8 h-3 overflow-hidden rounded-full border border-slate-200/60 bg-slate-100/80 dark:border-emerald-300/10 dark:bg-slate-900/70"
+          role="progressbar"
+          aria-label="Progression du quiz"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+
+          <div
+            id="progressBar"
+            class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-teal-400 to-sky-400 shadow-[0_0_18px_rgba(45,212,191,0.35)] transition-all duration-500"
+            style="width: 0%"
+          ></div>
+
+        </div>
+
+
+        <!-- QUESTION -->
+
+        <div
+          id="questionContent"
+          class="screen-enter"
+        >
+
+          <div
+            class="mb-5 flex items-start gap-4"
+          >
+
+            <div
+              id="questionEmoji"
+              class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-emerald-200/50 bg-emerald-50/85 text-3xl shadow-sm dark:border-emerald-300/15 dark:bg-emerald-950/55"
+              aria-hidden="true"
+            >
+              🌍
+            </div>
+
+
+            <div class="pt-1">
+
+              <p
+                id="questionCategory"
+                class="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-emerald-600 dark:text-emerald-300"
+              >
+                Empreinte carbone
+              </p>
+
+
+              <!-- FIX PRINCIPAL DU DARK MODE -->
+
+              <h2
+                id="questionText"
+                class="font-fun text-2xl font-bold leading-tight text-slate-950 md:text-3xl dark:text-white"
+              >
+                Question
+              </h2>
+
+            </div>
+
+          </div>
+
+
+          <!-- HINT -->
+
+          <p
+            id="questionHint"
+            class="mb-6 rounded-2xl border border-sky-200/60 bg-sky-50/75 p-4 text-sm leading-relaxed text-sky-900 dark:border-sky-300/20 dark:bg-sky-950/40 dark:text-sky-100"
+          ></p>
+
+
+          <!-- ANSWERS -->
+
+          <div
+            id="answersContainer"
+            class="grid gap-3 md:grid-cols-2"
+          ></div>
+
+
+          <!-- FEEDBACK -->
+
+          <div
+            id="feedback"
+            class="mt-6 hidden rounded-3xl border p-5"
+            role="status"
+            aria-live="polite"
+          >
+
+            <div class="flex gap-4">
+
+              <div
+                id="feedbackEmoji"
+                class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/70 text-2xl shadow-sm dark:bg-slate-950/45"
+                aria-hidden="true"
+              ></div>
+
+
+              <div class="min-w-0">
+
+                <p
+                  id="feedbackTitle"
+                  class="font-fun text-xl font-bold"
+                ></p>
+
+
+                <p
+                  id="feedbackText"
+                  class="mt-1 text-sm leading-relaxed opacity-90"
+                ></p>
+
+
+                <div
+                  id="impactBadge"
+                  class="mt-3 inline-flex max-w-full rounded-xl bg-white/65 px-3 py-1.5 text-xs font-bold leading-relaxed dark:bg-slate-950/40"
+                ></div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- NEXT BUTTON -->
+
+          <div
+            class="mt-6 flex justify-end"
+          >
+
+            <button
+              id="nextButton"
+              type="button"
+              onclick="nextQuestion()"
+              class="hidden w-full rounded-2xl bg-slate-950 px-6 py-3.5 font-bold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:bg-slate-800 md:w-auto dark:bg-emerald-400 dark:text-slate-950 dark:hover:bg-emerald-300"
+            >
+              Défi suivant →
+            </button>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ===================================================
+           RESULT SCREEN
+      ==================================================== -->
+
+      <section
+        id="resultScreen"
+        class="glass hidden overflow-hidden rounded-[2rem] p-6 text-center sm:p-8 md:p-10"
+      >
+
+
+        <div
+          id="resultEmoji"
+          class="mb-4 text-7xl"
+          aria-hidden="true"
+        >
+          🌍
+        </div>
+
+
+        <p
+          class="text-sm font-bold uppercase tracking-[0.18em] text-emerald-600 dark:text-emerald-400"
+        >
+          Mission terminée
+        </p>
+
+
+        <h2
+          id="resultTitle"
+          class="mt-2 font-fun text-3xl font-bold text-slate-950 md:text-5xl dark:text-white"
+        >
+          Beau parcours !
+        </h2>
+
+
+        <p
+          id="resultMessage"
+          class="mx-auto mt-3 max-w-2xl leading-relaxed text-slate-600 dark:text-slate-300"
+        ></p>
+
+
+        <!-- RESULT STATS -->
+
+        <div
+          class="mx-auto my-8 grid max-w-2xl grid-cols-1 gap-3 sm:grid-cols-3"
+        >
+
+
+          <div
+            class="rounded-3xl border border-emerald-200/50 bg-emerald-50/75 p-4 dark:border-emerald-300/10 dark:bg-emerald-950/45"
+          >
+
+            <p
+              class="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-300"
+            >
+              Score
+            </p>
+
+
+            <p
+              class="mt-1 font-fun text-2xl font-bold text-emerald-600 dark:text-emerald-400"
+            >
+
+              <span id="finalScore">
+                0
+              </span>
+
+            </p>
+
+          </div>
+
+
+          <div
+            class="rounded-3xl border border-orange-200/50 bg-orange-50/75 p-4 dark:border-orange-300/10 dark:bg-orange-950/30"
+          >
+
+            <p
+              class="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-300"
+            >
+              Meilleure série
+            </p>
+
+
+            <p
+              id="bestStreak"
+              class="mt-1 font-fun text-2xl font-bold text-orange-500 dark:text-orange-400"
+            >
+              0
+            </p>
+
+          </div>
+
+
+          <div
+            class="rounded-3xl border border-sky-200/50 bg-sky-50/75 p-4 dark:border-sky-300/10 dark:bg-sky-950/35"
+          >
+
+            <p
+              class="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-300"
+            >
+              Réussite
+            </p>
+
+
+            <p
+              id="finalPercentage"
+              class="mt-1 font-fun text-2xl font-bold text-sky-600 dark:text-sky-400"
+            >
+              0 %
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- NOS GESTES CLIMAT CTA -->
+
+        <div
+          class="mx-auto mb-7 max-w-2xl rounded-3xl border border-emerald-200/60 bg-gradient-to-br from-emerald-50/90 to-lime-50/80 p-5 text-left sm:p-6 dark:border-emerald-300/10 dark:from-emerald-950/55 dark:to-lime-950/30"
+        >
+
+          <div class="flex gap-4">
+
+            <span
+              class="text-3xl"
+              aria-hidden="true"
+            >
+              🧮
+            </span>
+
+
+            <div>
+
+              <h3
+                id="ngcTitle"
+                class="font-fun text-xl font-bold text-slate-950 dark:text-white"
+              >
+                Prêt·e pour le vrai test ?
+              </h3>
+
+
+              <p
+                class="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300"
+              >
+
+                Les ordres de grandeur sont utiles, mais ton résultat dépend de
+                ton logement, tes déplacements, ton alimentation et tes achats.
+
+              </p>
+
+
+              <a
+                href="https://nosgestesclimat.fr/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-4 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-md transition duration-200 hover:-translate-y-0.5 hover:bg-emerald-700 dark:bg-emerald-400 dark:text-slate-950 dark:hover:bg-emerald-300"
+              >
+
+                Calculer mon empreinte
+
+                <span aria-hidden="true">
+                  ↗
+                </span>
+
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <button
+          type="button"
+          onclick="restartQuiz()"
+          class="rounded-2xl bg-slate-950 px-7 py-3.5 font-bold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
+        >
+
+          Rejouer
+
+          <span aria-hidden="true">
+            🔄
+          </span>
+
+        </button>
+
+      </section>
+
+
+      <!-- ===================================================
+           FOOTER
+      ==================================================== -->
+
+      <footer
+        class="mt-6 text-center text-xs font-medium text-slate-500 dark:text-slate-400"
+      >
+
+        Apprendre, comparer, puis passer à l'action 🌱
+
+      </footer>
+
+
+    </div>
+
+  </main>
+
+
+  <!-- =======================================================
+       JAVASCRIPT
+  ======================================================== -->
+
+  <script>
+
+    /* =======================================================
+       QUESTIONS
+    ======================================================== */
+
+    const questions = [
+
+      {
+        category: "Ordre de grandeur",
+        emoji: "🇫🇷",
+
+        question:
+          "Quelle est aujourd'hui l'empreinte carbone annuelle moyenne d'une personne en France ?",
+
+        hint:
+          "Attention : on parle de l'empreinte complète, donc aussi des produits importés.",
+
+        answers: [
+          "Environ 2 tonnes de CO₂e",
+          "Environ 4 tonnes de CO₂e",
+          "Environ 8,2 tonnes de CO₂e",
+          "Environ 18 tonnes de CO₂e"
+        ],
+
+        correct: 2,
+
+        explanation:
+          "La moyenne est d'environ 8,2 tonnes de CO₂e par personne et par an. L'objectif associé à la neutralité carbone est proche de 2 tonnes, soit environ quatre fois moins.",
+
+        impact:
+          "Objectif 2050 : environ 2 tCO₂e par personne"
+      },
+
+
+      {
+        category: "Mobilité",
+        emoji: "✈️",
+
+        question:
+          "Un aller-retour Paris–Athènes en avion représente environ combien de CO₂e par passager ?",
+
+        hint:
+          "Cela représente une part non négligeable du budget annuel compatible avec l'objectif de 2 tonnes.",
+
+        answers: [
+          "80 kg",
+          "250 kg",
+          "800 kg",
+          "2 400 kg"
+        ],
+
+        correct: 2,
+
+        explanation:
+          "L'ordre de grandeur présenté par Nos Gestes Climat est de 800 kg de CO₂e. Un seul aller-retour utilise donc environ 40 % d'un budget annuel de 2 tonnes.",
+
+        impact:
+          "800 kg = environ 40 % d'un budget annuel de 2 t"
+      },
+
+
+      {
+        category: "Comparaison transport",
+        emoji: "🚆",
+
+        question:
+          "Pour un aller-retour Paris–Turin, quel duo se rapproche le plus des émissions par personne ?",
+
+        hint:
+          "L'écart est bien plus important qu'un simple facteur 2 ou 3.",
+
+        answers: [
+          "Avion 30 kg • TGV 15 kg",
+          "Avion 75 kg • TGV 25 kg",
+          "Avion 152 kg • TGV 3,3 kg",
+          "Avion 400 kg • TGV 100 kg"
+        ],
+
+        correct: 2,
+
+        explanation:
+          "L'estimation est d'environ 152 kg de CO₂e en avion contre 3,3 kg en TGV. Dans cet exemple, l'avion émet donc près de 46 fois plus.",
+
+        impact:
+          "Près de 46 fois moins en TGV"
+      },
+
+
+      {
+        category: "Numérique",
+        emoji: "💻",
+
+        question:
+          "Dans l'empreinte carbone du numérique en France, quelle étape représente la plus grande part ?",
+
+        hint:
+          "Les usages visibles ne racontent pas toute l'histoire.",
+
+        answers: [
+          "Le stockage des e-mails",
+          "La fabrication des équipements",
+          "La recharge des smartphones",
+          "Les visioconférences"
+        ],
+
+        correct: 1,
+
+        explanation:
+          "Environ 60 % de l'empreinte carbone du numérique provient de la fabrication des équipements. Garder son téléphone ou son ordinateur plus longtemps peut donc être très efficace.",
+
+        impact:
+          "Fabrication : environ 60 % de l'empreinte numérique"
+      },
+
+
+      {
+        category: "Face cachée du numérique",
+        emoji: "⛏️",
+
+        question:
+          "Combien de matières premières faut-il approximativement mobiliser pour fabriquer un ordinateur portable de 2 kg ?",
+
+        hint:
+          "Le poids du produit fini cache une quantité de ressources beaucoup plus importante.",
+
+        answers: [
+          "Environ 20 kg",
+          "Environ 80 kg",
+          "Environ 250 kg",
+          "Environ 800 kg"
+        ],
+
+        correct: 3,
+
+        explanation:
+          "La fabrication d'un ordinateur de 2 kg peut mobiliser environ 800 kg de matières premières ainsi qu'environ 1,5 tonne d'eau.",
+
+        impact:
+          "2 kg de produit fini • environ 800 kg de matières"
+      },
+
+
+      {
+        category: "Fabrication ou utilisation",
+        emoji: "⚖️",
+
+        question:
+          "Pour un ordinateur portable, quel ordre de grandeur compare correctement fabrication et utilisation ?",
+
+        hint:
+          "La phase la plus visible n'est pas nécessairement la plus émettrice.",
+
+        answers: [
+          "Fabrication 183 kg • utilisation 7,6 kg de CO₂e",
+          "Fabrication 8 kg • utilisation 180 kg de CO₂e",
+          "Fabrication et utilisation : environ 50 kg chacune",
+          "Fabrication 500 kg • utilisation 450 kg de CO₂e"
+        ],
+
+        correct: 0,
+
+        explanation:
+          "L'exemple de l'ADEME indique environ 183 kg de CO₂e pour la fabrication, contre 7,6 kg pour l'utilisation. Prolonger la durée de vie évite de répéter trop vite l'étape la plus lourde.",
+
+        impact:
+          "La fabrication pèse ici environ 24 fois plus"
+      },
+
+
+      {
+        category: "Empreinte eau",
+        emoji: "👖",
+
+        question:
+          "L'empreinte eau d'un jean peut approcher quel ordre de grandeur ?",
+
+        hint:
+          "Cette empreinte inclut notamment l'eau nécessaire à la production des matières premières.",
+
+        answers: [
+          "300 litres",
+          "3 000 litres",
+          "10 000 litres",
+          "30 000 litres"
+        ],
+
+        correct: 3,
+
+        explanation:
+          "Nos Gestes Climat indique qu'un jean peut nécessiter près de 30 000 litres d'eau. Cela illustre l'eau « invisible » contenue dans la fabrication de nos biens.",
+
+        impact:
+          "Près de 30 000 litres d'eau"
+      },
+
+
+      {
+        category: "Équivalent concret",
+        emoji: "🖥️",
+
+        question:
+          "D'après le comparateur carbone, 100 kg de CO₂e correspondent approximativement à quoi ?",
+
+        hint:
+          "Une seule réponse rassemble deux équivalents cohérents.",
+
+        answers: [
+          "Un écran d'ordinateur ou environ 34 130 km en TGV",
+          "Un smartphone ou environ 300 km en TGV",
+          "Une télévision ou environ 150 km à vélo",
+          "Dix ordinateurs ou environ 1 000 km en TGV"
+        ],
+
+        correct: 0,
+
+        explanation:
+          "Le comparateur de l'ADEME donne comme exemples la fabrication d'un écran d'ordinateur ou environ 34 130 km parcourus en TGV pour 100 kg de CO₂e.",
+
+        impact:
+          "Les bons équivalents rendent les chiffres plus parlants"
+      }
+
+    ];
+
+
+    /* =======================================================
+       GAME STATE
+    ======================================================== */
+
+    let currentQuestion = 0;
+
+    let score = 0;
+
+    let lives = 3;
+
+    let streak = 0;
+
+    let bestStreak = 0;
+
+    let correctAnswers = 0;
+
+    let hasAnswered = false;
+
+    let soundEnabled = true;
+
+    let audioContext = null;
+
+
+    /* =======================================================
+       AUDIO
+    ======================================================== */
+
+    function getAudioContext() {
+
+      if (!audioContext) {
+
+        const AudioContext =
+          window.AudioContext ||
+          window.webkitAudioContext;
+
+
+        if (AudioContext) {
+
+          audioContext =
+            new AudioContext();
+
+        }
+
+      }
+
+
+      if (
+        audioContext &&
+        audioContext.state === "suspended"
+      ) {
+
+        audioContext.resume();
+
+      }
+
+
+      return audioContext;
+
+    }
+
+
+    function playTone(
+      frequency,
+      duration,
+      type = "sine",
+      delay = 0
+    ) {
+
+      if (!soundEnabled) {
+        return;
+      }
+
+
+      const context =
+        getAudioContext();
+
+
+      if (!context) {
+        return;
+      }
+
+
+      const oscillator =
+        context.createOscillator();
+
+
+      const gain =
+        context.createGain();
+
+
+      const startTime =
+        context.currentTime + delay;
+
+
+      oscillator.type = type;
+
+
+      oscillator.frequency.setValueAtTime(
+        frequency,
+        startTime
+      );
+
+
+      gain.gain.setValueAtTime(
+        0.0001,
+        startTime
+      );
+
+
+      gain.gain.exponentialRampToValueAtTime(
+        0.1,
+        startTime + 0.015
+      );
+
+
+      gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        startTime + duration
+      );
+
+
+      oscillator.connect(gain);
+
+      gain.connect(context.destination);
+
+
+      oscillator.start(startTime);
+
+      oscillator.stop(
+        startTime +
+        duration +
+        0.03
+      );
+
+    }
+
+
+    function playCorrectSound() {
+
+      playTone(
+        523.25,
+        0.15
+      );
+
+      playTone(
+        659.25,
+        0.15,
+        "sine",
+        0.11
+      );
+
+      playTone(
+        783.99,
+        0.22,
+        "sine",
+        0.22
+      );
+
+    }
+
+
+    function playWrongSound() {
+
+      playTone(
+        220,
+        0.18,
+        "triangle"
+      );
+
+      playTone(
+        174.61,
+        0.25,
+        "triangle",
+        0.14
+      );
+
+    }
+
+
+    function playStartSound() {
+
+      playTone(
+        392,
+        0.12
+      );
+
+      playTone(
+        523.25,
+        0.18,
+        "sine",
+        0.1
+      );
+
+    }
+
+
+    function playVictorySound() {
+
+      [
+        523.25,
+        659.25,
+        783.99,
+        1046.5
+      ].forEach(
+        (tone, index) => {
+
+          playTone(
+            tone,
+            0.22,
+            "sine",
+            index * 0.12
+          );
+
+        }
+      );
+
+    }
+
+
+    /* =======================================================
+       SOUND TOGGLE
+    ======================================================== */
+
+    function toggleSound() {
+
+      soundEnabled =
+        !soundEnabled;
+
+
+      const button =
+        document.getElementById(
+          "soundButton"
+        );
+
+
+      button.textContent =
+        soundEnabled
+          ? "🔊"
+          : "🔇";
+
+
+      button.setAttribute(
+
+        "aria-label",
+
+        soundEnabled
+          ? "Désactiver les sons"
+          : "Activer les sons"
+
+      );
+
+
+      button.setAttribute(
+        "aria-pressed",
+        String(!soundEnabled)
+      );
+
+
+      if (soundEnabled) {
+
+        playTone(
+          660,
+          0.12
+        );
+
+      }
+
+
+      showToast(
+
+        soundEnabled
+          ? "Sons activés"
+          : "Sons désactivés"
+
+      );
+
+    }
+
+
+    /* =======================================================
+       THEME
+    ======================================================== */
+
+    function toggleTheme() {
+
+      const root =
+        document.documentElement;
+
+
+      root.classList.toggle(
+        "dark"
+      );
+
+
+      const isDark =
+        root.classList.contains(
+          "dark"
+        );
+
+
+      localStorage.setItem(
+        "climate-theme",
+        isDark
+          ? "dark"
+          : "light"
+      );
+
+
+      updateThemeButton();
+
+      updateThemeColor();
+
+
+      if (soundEnabled) {
+
+        playTone(
+          isDark ? 330 : 660,
+          0.12
+        );
+
+      }
+
+
+      showToast(
+
+        isDark
+          ? "Mode sombre activé"
+          : "Mode clair activé"
+
+      );
+
+    }
+
+
+    function updateThemeButton() {
+
+      const isDark =
+        document.documentElement
+          .classList
+          .contains("dark");
+
+
+      const button =
+        document.getElementById(
+          "themeButton"
+        );
+
+
+      button.textContent =
+        isDark
+          ? "☀️"
+          : "🌙";
+
+
+      button.setAttribute(
+
+        "aria-label",
+
+        isDark
+          ? "Activer le mode clair"
+          : "Activer le mode sombre"
+
+      );
+
+
+      button.setAttribute(
+        "aria-pressed",
+        String(isDark)
+      );
+
+
+      button.title =
+        isDark
+          ? "Activer le mode clair"
+          : "Activer le mode sombre";
+
+    }
+
+
+    function updateThemeColor() {
+
+      const isDark =
+        document.documentElement
+          .classList
+          .contains("dark");
+
+
+      document
+        .getElementById(
+          "themeColor"
+        )
+        .setAttribute(
+
+          "content",
+
+          isDark
+            ? "#020b09"
+            : "#ecfdf5"
+
+        );
+
+    }
+
+
+    /* =======================================================
+       TOAST
+    ======================================================== */
+
+    function showToast(message) {
+
+      const toast =
+        document.getElementById(
+          "toast"
+        );
+
+
+      toast.textContent =
+        message;
+
+
+      toast.classList.remove(
+        "hidden",
+        "toast-enter"
+      );
+
+
+      void toast.offsetWidth;
+
+
+      toast.classList.add(
+        "toast-enter"
+      );
+
+
+      clearTimeout(
+        showToast.timeout
+      );
+
+
+      showToast.timeout =
+        setTimeout(
+          () => {
+
+            toast.classList.add(
+              "hidden"
+            );
+
+          },
+          1600
+        );
+
+    }
+
+
+    /* =======================================================
+       START QUIZ
+    ======================================================== */
+
+    function startQuiz() {
+
+      getAudioContext();
+
+      playStartSound();
+
+      resetGame();
+
+
+      document
+        .getElementById(
+          "startScreen"
+        )
+        .classList
+        .add("hidden");
+
+
+      document
+        .getElementById(
+          "resultScreen"
+        )
+        .classList
+        .add("hidden");
+
+
+      document
+        .getElementById(
+          "quizScreen"
+        )
+        .classList
+        .remove("hidden");
+
+
+      showQuestion();
+
+    }
+
+
+    /* =======================================================
+       RESET
+    ======================================================== */
+
+    function resetGame() {
+
+      currentQuestion = 0;
+
+      score = 0;
+
+      lives = 3;
+
+      streak = 0;
+
+      bestStreak = 0;
+
+      correctAnswers = 0;
+
+      hasAnswered = false;
+
+
+      updateStats(false);
+
+    }
+
+
+    /* =======================================================
+       SHOW QUESTION
+    ======================================================== */
+
+    function showQuestion() {
+
+      hasAnswered = false;
+
+
+      const question =
+        questions[currentQuestion];
+
+
+      const content =
+        document.getElementById(
+          "questionContent"
+        );
+
+
+      content.classList.remove(
+        "screen-enter"
+      );
+
+
+      void content.offsetWidth;
+
+
+      content.classList.add(
+        "screen-enter"
+      );
+
+
+      document
+        .getElementById(
+          "questionCategory"
+        )
+        .textContent =
+        question.category;
+
+
+      document
+        .getElementById(
+          "questionEmoji"
+        )
+        .textContent =
+        question.emoji;
+
+
+      document
+        .getElementById(
+          "questionText"
+        )
+        .textContent =
+        question.question;
+
+
+      document
+        .getElementById(
+          "questionHint"
+        )
+        .textContent =
+        `🔍 Indice : ${question.hint}`;
+
+
+      document
+        .getElementById(
+          "questionCounter"
+        )
+        .textContent =
+        `Défi ${currentQuestion + 1} sur ${questions.length}`;
+
+
+      const percentage =
+        Math.round(
+          (
+            currentQuestion /
+            questions.length
+          ) *
+          100
+        );
+
+
+      updateProgress(
+        percentage
+      );
+
+
+      document
+        .getElementById(
+          "feedback"
+        )
+        .classList
+        .add("hidden");
+
+      document
+        .getElementById(
+          "nextButton"
+        )
+        .classList
+        .add("hidden");
+
+
+      renderAnswers(
+        question
+      );
+
+    }
+
+
+    /* =======================================================
+       PROGRESS
+    ======================================================== */
+
+    function updateProgress(
+      percentage
+    ) {
+
+      document
+        .getElementById(
+          "progressBar"
+        )
+        .style
+        .width =
+        `${percentage}%`;
+
+
+      document
+        .getElementById(
+          "progressPercentage"
+        )
+        .textContent =
+        `${percentage} %`;
+
+
+      document
+        .getElementById(
+          "progressTrack"
+        )
+        .setAttribute(
+          "aria-valuenow",
+          percentage
+        );
+
+    }
+
+
+    /* =======================================================
+       RENDER ANSWERS
+    ======================================================== */
+
+    function renderAnswers(
+      question
+    ) {
+
+      const container =
+        document.getElementById(
+          "answersContainer"
+        );
+
+
+      container.innerHTML =
+        "";
+
+
+      question.answers.forEach(
+        (answer, index) => {
+
+          const button =
+            document.createElement(
+              "button"
+            );
+
+
+          button.type =
+            "button";
+
+
+          button.className = [
+
+            "answer-button",
+            "group",
+            "flex",
+            "w-full",
+            "items-center",
+            "gap-4",
+            "rounded-2xl",
+            "border-2",
+            "p-4",
+            "text-left",
+            "text-slate-800",
+            "dark:text-slate-100"
+
+          ].join(" ");
+
+
+          button.setAttribute(
+
+            "aria-label",
+
+            `Réponse ${index + 1} : ${answer}`
+
+          );
+
+
+          const number =
+            document.createElement(
+              "span"
+            );
+
+
+          number.className = [
+
+            "answer-number",
+            "flex",
+            "h-10",
+            "w-10",
+            "shrink-0",
+            "items-center",
+            "justify-center",
+            "rounded-xl",
+            "bg-slate-100",
+            "font-bold",
+            "text-slate-600",
+            "transition",
+            "group-hover:bg-emerald-100",
+            "group-hover:text-emerald-700",
+            "dark:bg-slate-800",
+            "dark:text-slate-200",
+            "dark:group-hover:bg-emerald-900/70",
+            "dark:group-hover:text-emerald-200"
+
+          ].join(" ");
+
+
+          number.textContent =
+            index + 1;
+
+
+          const text =
+            document.createElement(
+              "span"
+            );
+
+
+          text.className =
+            "font-semibold leading-snug";
+
+
+          text.textContent =
+            answer;
+
+
+          button.append(
+            number,
+            text
+          );
+
+
+          button.addEventListener(
+
+            "click",
+
+            () => {
+
+              selectAnswer(
+                index,
+                button
+              );
+
+            }
+
+          );
+
+
+          container.appendChild(
+            button
+          );
+
+        }
+
+      );
+
+    }
+
+
+    /* =======================================================
+       SELECT ANSWER
+    ======================================================== */
+
+    function selectAnswer(
+      index,
+      selectedButton
+    ) {
+
+      if (hasAnswered) {
+        return;
+      }
+
+
+      hasAnswered = true;
+
+
+      const question =
+        questions[currentQuestion];
+
+
+      const buttons = [
+        ...document.querySelectorAll(
+          ".answer-button"
+        )
+      ];
+
+
+      buttons.forEach(
+        button => {
+
+          button.disabled = true;
+
+        }
+      );
+
+
+      const isCorrect =
+        index === question.correct;
+
+
+      if (isCorrect) {
+
+        streak++;
+
+        bestStreak =
+          Math.max(
+            bestStreak,
+            streak
+          );
+
+
+        correctAnswers++;
+
+
+        const earnedPoints =
+          100 +
+          Math.min(
+            streak - 1,
+            4
+          ) *
+          25;
+
+
+        score +=
+          earnedPoints;
+
+
+        selectedButton
+          .classList
+          .add(
+            "correct-answer",
+            "pop"
+          );
+
+
+        buttons.forEach(
+          (
+            button,
+            buttonIndex
+          ) => {
+
+            if (
+              buttonIndex !==
+              index
+            ) {
+
+              button
+                .classList
+                .add(
+                  "dimmed-answer"
+                );
+
+            }
+
+          }
+        );
+
+
+        playCorrectSound();
+
+
+        setFeedback(
+          true,
+          question,
+          earnedPoints
+        );
+
+
+        if (streak >= 3) {
+
+          showToast(
+            `Combo x${streak} 🔥`
+          );
+
+        }
+
+      }
+
+      else {
+
+        lives =
+          Math.max(
+            0,
+            lives - 1
+          );
+
+
+        streak = 0;
+
+
+        selectedButton
+          .classList
+          .add(
+            "wrong-answer",
+            "shake"
+          );
+
+
+        buttons[
+          question.correct
+        ]
+          .classList
+          .add(
+            "correct-answer",
+            "pop"
+          );
+
+
+        buttons.forEach(
+          (
+            button,
+            buttonIndex
+          ) => {
+
+            if (
+              buttonIndex !== index &&
+              buttonIndex !==
+              question.correct
+            ) {
+
+              button
+                .classList
+                .add(
+                  "dimmed-answer"
+                );
+
+            }
+
+          }
+        );
+
+
+        playWrongSound();
+
+
+        setFeedback(
+          false,
+          question,
+          0
+        );
+
+      }
+
+
+      updateStats();
+
+
+      const nextButton =
+        document.getElementById(
+          "nextButton"
+        );
+
+
+      nextButton.textContent =
+        currentQuestion ===
+        questions.length - 1
+
+          ? "Découvrir mon bilan 🌍"
+
+          : "Défi suivant →";
+
+
+      nextButton
+        .classList
+        .remove(
+          "hidden"
+        );
+
+
+      setTimeout(
+        () => {
+
+          nextButton.focus({
+            preventScroll: true
+          });
+
+        },
+        250
+      );
+
+    }
+
+
+    /* =======================================================
+       FEEDBACK
+    ======================================================== */
+
+    function setFeedback(
+      isCorrect,
+      question,
+      earnedPoints
+    ) {
+
+      const feedback =
+        document.getElementById(
+          "feedback"
+        );
+
+
+      if (isCorrect) {
+
+        feedback.className = [
+
+          "pop",
+          "mt-6",
+          "rounded-3xl",
+          "border",
+          "border-emerald-200",
+          "bg-emerald-50/90",
+          "p-5",
+          "text-emerald-950",
+          "dark:border-emerald-300/15",
+          "dark:bg-emerald-950/55",
+          "dark:text-emerald-50"
+
+        ].join(" ");
+
+
+        document
+          .getElementById(
+            "feedbackEmoji"
+          )
+          .textContent =
+          "✨";
+
+
+        document
+          .getElementById(
+            "feedbackTitle"
+          )
+          .textContent =
+          `Bien vu ! +${earnedPoints} points`;
+
+      }
+
+      else {
+
+        feedback.className = [
+
+          "pop",
+          "mt-6",
+          "rounded-3xl",
+          "border",
+          "border-rose-200",
+          "bg-rose-50/90",
+          "p-5",
+          "text-rose-950",
+          "dark:border-rose-300/15",
+          "dark:bg-rose-950/45",
+          "dark:text-rose-50"
+
+        ].join(" ");
+
+
+        document
+          .getElementById(
+            "feedbackEmoji"
+          )
+          .textContent =
+          "💡";
+
+
+        document
+          .getElementById(
+            "feedbackTitle"
+          )
+          .textContent =
+          "Surprenant, non ?";
+
+      }
+
+
+      document
+        .getElementById(
+          "feedbackText"
+        )
+        .textContent =
+        question.explanation;
+
+
+      document
+        .getElementById(
+          "impactBadge"
+        )
+        .textContent =
+        `📌 ${question.impact}`;
+
+
+      feedback
+        .classList
+        .remove(
+          "hidden"
+        );
+
+    }
+
+    /* =======================================================
+       STATS
+    ======================================================== */
+
+    function updateStats(
+      animate = true
+    ) {
+
+      const scoreElement =
+        document.getElementById(
+          "score"
+        );
+
+
+      scoreElement.textContent =
+        score;
+
+
+      scoreElement
+        .classList
+        .remove(
+          "pulse-score"
+        );
+
+
+      if (animate) {
+
+        void scoreElement.offsetWidth;
+
+
+        scoreElement
+          .classList
+          .add(
+            "pulse-score"
+          );
+
+      }
+
+
+      document
+        .getElementById(
+          "lives"
+        )
+        .textContent =
+        "❤️".repeat(lives) +
+        "🖤".repeat(
+          3 - lives
+        );
+
+
+      document
+        .getElementById(
+          "lives"
+        )
+        .setAttribute(
+
+          "aria-label",
+
+          `${lives} vie${
+            lives > 1 ? "s" : ""
+          } restante${
+            lives > 1 ? "s" : ""
+          }`
+
+        );
+
+
+      document
+        .getElementById(
+          "streak"
+        )
+        .textContent =
+        `${streak} 🔥`;
+
+    }
+
+
+    /* =======================================================
+       NEXT QUESTION
+    ======================================================== */
+
+    function nextQuestion() {
+
+      if (!hasAnswered) {
+        return;
+      }
+
+
+      currentQuestion++;
+
+
+      if (
+        currentQuestion <
+        questions.length
+      ) {
+
+        showQuestion();
+
+      }
+
+      else {
+
+        showResults();
+
+      }
+
+    }
+
+
+    /* =======================================================
+       RESULTS
+    ======================================================== */
+
+    function showResults() {
+
+      document
+        .getElementById(
+          "quizScreen"
+        )
+        .classList
+        .add("hidden");
+
+
+      const resultScreen =
+        document.getElementById(
+          "resultScreen"
+        );
+
+
+      resultScreen
+        .classList
+        .remove(
+          "hidden",
+          "screen-enter"
+        );
+
+
+      void resultScreen.offsetWidth;
+
+
+      resultScreen
+        .classList
+        .add(
+          "screen-enter"
+        );
+
+
+      const percentage =
+        Math.round(
+          (
+            correctAnswers /
+            questions.length
+          ) *
+          100
+        );
+
+
+      document
+        .getElementById(
+          "finalScore"
+        )
+        .textContent =
+        score;
+
+
+      document
+        .getElementById(
+          "bestStreak"
+        )
+        .textContent =
+        `${bestStreak} 🔥`;
+
+
+      document
+        .getElementById(
+          "finalPercentage"
+        )
+        .textContent =
+        `${percentage} %`;
+
+
+      const title =
+        document.getElementById(
+          "resultTitle"
+        );
+
+
+      const message =
+        document.getElementById(
+          "resultMessage"
+        );
+
+
+      const emoji =
+        document.getElementById(
+          "resultEmoji"
+        );
+
+
+      if (percentage === 100) {
+
+        emoji.textContent =
+          "🌍🏆";
+
+
+        title.textContent =
+          "Maître des ordres de grandeur !";
+
+
+        message.textContent =
+          "Score parfait. Tu sais distinguer les petits gestes des leviers qui changent réellement l'empreinte carbone.";
+
+
+        playVictorySound();
+
+        createConfetti();
+
+      }
+
+      else if (
+        percentage >= 75
+      ) {
+
+        emoji.textContent =
+          "🌱✨";
+
+
+        title.textContent =
+          "Expert·e du climat !";
+
+
+        message.textContent =
+          "Excellent résultat. Tu maîtrises déjà plusieurs chiffres clés et tu as probablement découvert quelques faits surprenants.";
+
+
+        playVictorySound();
+
+        createConfetti();
+
+      }
+
+      else if (
+        percentage >= 50
+      ) {
+
+        emoji.textContent =
+          "🧭🌿";
+
+
+        title.textContent =
+          "Explorateur·rice averti·e !";
+
+
+        message.textContent =
+          "Tu as de bonnes bases. Les ordres de grandeur les plus trompeurs commencent maintenant à devenir plus clairs.";
+
+
+        playTone(
+          523.25,
+          0.16
+        );
+
+        playTone(
+          659.25,
+          0.2,
+          "sine",
+          0.14
+        );
+
+      }
+
+      else {
+
+        emoji.textContent =
+          "🌱💡";
+
+
+        title.textContent =
+          "Mission apprentissage réussie !";
+
+
+        message.textContent =
+          "Ces questions étaient volontairement difficiles. L'essentiel est que tu repars avec de nouveaux repères concrets.";
+
+
+        playTone(
+          440,
+          0.15
+        );
+
+
+        playTone(
+          523.25,
+          0.2,
+          "sine",
+          0.14
+        );
+
+      }
+
+
+      updateProgress(100);
+
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    }
+
+
+    /* =======================================================
+       CONFETTI
+    ======================================================== */
+
+    function createConfetti() {
+
+      if (
+        window
+          .matchMedia(
+            "(prefers-reduced-motion: reduce)"
+          )
+          .matches
+      ) {
+
+        return;
+
+      }
+
+
+      const symbols = [
+        "🌱",
+        "✨",
+        "💚",
+        "🌍",
+        "🍃"
+      ];
+
+
+      for (
+        let index = 0;
+        index < 32;
+        index++
+      ) {
+
+        const confetti =
+          document.createElement(
+            "span"
+          );
+
+
+        confetti.className =
+          "confetti";
+
+
+        confetti.textContent =
+          symbols[
+            Math.floor(
+              Math.random() *
+              symbols.length
+            )
+          ];
+
+
+        confetti.style.left =
+          `${Math.random() * 100}vw`;
+
+
+        confetti.style.fontSize =
+          `${14 + Math.random() * 16}px`;
+
+
+        confetti.style.animationDelay =
+          `${Math.random() * 0.6}s`;
+
+
+        confetti.style.animationDuration =
+          `${1.4 + Math.random() * 1.2}s`;
+
+
+        document.body
+          .appendChild(
+            confetti
+          );
+
+
+        setTimeout(
+          () => {
+
+            confetti.remove();
+
+          },
+          3000
+        );
+
+      }
+
+    }
+
+
+    /* =======================================================
+       RESTART
+    ======================================================== */
+
+    function restartQuiz() {
+
+      document
+        .getElementById(
+          "resultScreen"
+        )
+        .classList
+        .add(
+          "hidden"
+        );
+
+
+      const startScreen =
+        document.getElementById(
+          "startScreen"
+        );
+
+
+      startScreen
+        .classList
+        .remove(
+          "hidden",
+          "screen-enter"
+        );
+
+
+      void startScreen.offsetWidth;
+
+
+      startScreen
+        .classList
+        .add(
+          "screen-enter"
+        );
+
+
+      resetGame();
+
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    }
+
+
+    /* =======================================================
+       KEYBOARD NAVIGATION
+    ======================================================== */
+
+    document.addEventListener(
+      "keydown",
+      event => {
+
+        const quizVisible =
+          !document
+            .getElementById(
+              "quizScreen"
+            )
+            .classList
+            .contains(
+              "hidden"
+            );
+
+
+        if (!quizVisible) {
+          return;
+        }
+
+
+        if (
+          ["1", "2", "3", "4"]
+            .includes(
+              event.key
+            ) &&
+          !hasAnswered
+        ) {
+
+          const index =
+            Number(event.key) - 1;
+
+
+          const buttons =
+            document.querySelectorAll(
+              ".answer-button"
+            );
+
+
+          if (buttons[index]) {
+
+            buttons[index]
+              .click();
+
+          }
+
+        }
+
+
+        if (
+          (
+            event.key === "Enter" ||
+            event.key === "ArrowRight"
+          ) &&
+          hasAnswered
+        ) {
+
+          event.preventDefault();
+
+          nextQuestion();
+
+        }
+
+      }
+    );
+
+
+    /* =======================================================
+       SYSTEM THEME SYNC
+    ======================================================== */
+
+    const colorSchemeQuery =
+      window.matchMedia(
+        "(prefers-color-scheme: dark)"
+      );
+
+
+    colorSchemeQuery.addEventListener(
+
+      "change",
+
+      event => {
+
+        if (
+          localStorage.getItem(
+            "climate-theme"
+          )
+        ) {
+
+          return;
+
+        }
+
+
+        document
+          .documentElement
+          .classList
+          .toggle(
+            "dark",
+            event.matches
+          );
+
+
+        updateThemeButton();
+
+        updateThemeColor();
+
+      }
+
+    );
+
+
+    /* =======================================================
+       INITIALIZATION
+    ======================================================== */
+
+    updateThemeButton();
+
+    updateThemeColor();
+
+  </script>
+
+</body>
+
+</html>
